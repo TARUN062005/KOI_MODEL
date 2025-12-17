@@ -559,31 +559,26 @@ def record_prediction():
         'model_type': 'KOI'
     })
 
-# ----------------- Main Execution -----------------
-
-if __name__ == '__main__':
-    # Load model
+if __name__ == "__main__":
+    # Load model at startup for HF
     model_loaded = load_trained_model()
-    
+
+    port = int(os.environ.get("PORT", 7860))
+
     print("=" * 60)
-    print("🚀 KOI Model Server Ready")
+    print("🚀 KOI Model Server Ready (Hugging Face)")
     print("=" * 60)
-    print(f"📡 Port: 5002")
+    print(f"📡 Port: {port}")
     print(f"📊 Model loaded: {model_loaded}")
     print(f"🎯 Accuracy: 78.0%")
     print(f"🔧 Features: {len(selected_features)}")
     print(f"📈 Diagrams: ENABLED")
-    
     if preprocessor:
         print(f"🎯 Classes: {preprocessor['label_encoder_classes']}")
-    
-    print("\n📋 Available endpoints:")
-    print("  GET  /                     - Server info")
-    print("  GET  /health               - Health check")
-    print("  GET  /model_info           - Model information")
-    print("  POST /predict              - Make predictions with diagrams")
-    print("  GET  /model/performance    - Performance metrics")
     print("=" * 60)
-    
-    # Run the app
-    app.run(host='127.0.0.1', port=5002, debug=False, threaded=True)
+
+    app.run(
+        host="0.0.0.0",
+        port=port,
+        debug=False
+    )
